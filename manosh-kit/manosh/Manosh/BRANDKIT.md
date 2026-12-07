@@ -2,17 +2,20 @@
 
 Snapshot of the Mennatullah (منّة الله) visual identity as shipped in the
 "Duaa When Suffering Pain Or Hardship" video (Mannon-layout Manosh look).
-Updated 2026-11-12 (NEW: bilingual English + Arabic subtitles and hook, on request, see **Bilingual subtitles**; handle is now @mennatullah.mo). 2026-11-06 (cinematic storyboard video — hybrid Kling 2.5 animation, see **Cinematic storyboard video**; hijab rule added to the storyboard art). 2026-11-05: scrolls now show the storyboard art in its ORIGINAL colours, same look as the storyboard video; kit restored after a workspace reset). Earlier, 2026-10-29: storyboard art style locked; storyboard video + carousel added; Drive delivery step; storyboard scrolls added; word-chip hook with typing sound, no bounce; no zoom cuts). The card generators in `templates/` are the source of truth
+Updated 2026-12-07 (NEW: YouTube 16:9 fully animated cinematic storyboard for every new video, see **YouTube cinematic storyboard**). 2026-11-12 (bilingual English + Arabic subtitles and hook, on request, see **Bilingual subtitles**; handle is now @mennatullah.mo). 2026-11-06 (cinematic storyboard video — hybrid Kling 2.5 animation, see **Cinematic storyboard video**; hijab rule added to the storyboard art). 2026-11-05: scrolls now show the storyboard art in its ORIGINAL colours, same look as the storyboard video; kit restored after a workspace reset). Earlier, 2026-10-29: storyboard art style locked; storyboard video + carousel added; Drive delivery step; storyboard scrolls added; word-chip hook with typing sound, no bounce; no zoom cuts). The card generators in `templates/` are the source of truth
 for this look; the older Deliverable-#15 generators still live under `scripts/`.
 
 **Applying the kit** = brand cards/subtitles/motion (below) **plus** the
 mandatory audio pass (**Audio treatment** section). "Apply Manosh brand kit"
 always includes removing the background noise from the voice track.
 
-**"Apply Manosh brand kit" = 3 deliverables (LOCKED 2026-11-06, the user's standing instruction):**
+**"Apply Manosh brand kit" = 4 deliverables (the user's standing instruction: 1–3 LOCKED 2026-11-06, 4 added 2026-12-07):**
 1. **Main video** — Menna's footage with the full kit (ElevenLabs voice clean-up, typing hook, pill subtitles, storyboard scrolls above her, watermark, endcard), 1080p preview ≤30 MiB.
 2. **Cinematic storyboard video** — the hybrid animated storyboard (see **Cinematic storyboard video**), Menna's voice.
 3. **Instagram carousel** — 7 slides + `caption.txt` (folder + zip).
+4. **YouTube cinematic storyboard (16:9, fully animated)** — added 2026-12-07 for every **new** video the user shares (see **YouTube cinematic storyboard**). Menna's voice, widescreen subtitles, corner handle, widescreen endcard.
+
+The vertical main video and vertical cinematic storyboard also go on **YouTube Shorts** as they are (9:16, under 3 min).
 
 The **regular (non-animated) storyboard video** is made **only when the user asks for it**. Video captions (Instagram/TikTok) and the 4K60 master also only on request.
 
@@ -46,6 +49,9 @@ Defined in `build_css.js` `:root` and compiled into `brand.css`.
 | `paper_scene.py`    | —                 | Puts a drawing on the paper (tritone colour, paper recolour, torn edges). Usage: `python3 paper_scene.py <paper> <drawing.png|blank> <out.png> [flip] kit 0.97 C2AE98` |
 | `hook_html.js`      | top:1040px, left  | **Primary hook.** Staggered burgundy pills, cream Nunito Sans 800, sentence case, `{{gold}}` word → gold. Aged-gold rule + `@mennatullah.mo` strip. No shadow. Usage: `node hook_html.js <out> "<line1>|<line2>|<line3>" ["<handle>"]` |
 | `subtitle_bi_html.js` | top:1270px, centered | **Bilingual subtitle (on request, 2026-11-12).** English pill on top, Arabic pill below. See **Bilingual subtitles**. Usage: `node subtitle_bi_html.js <out> "<english>" "<arabic>"` |
+| `subtitle_yt.js`    | 1920×1080, top:902px, centered | **YouTube subtitle (2026-12-07).** Same cream pill, burgundy Nunito Sans 700 50px, max-width 1400px, `{{gold}}` → terracotta, Arabic in Amiri. Usage: `node subtitle_yt.js <out> "<text>"` |
+| `watermark_yt.html` | 1920×1080, bottom-right (right 48, bottom 34) | YouTube handle: gold star + burgundy @mennatullah.mo, 26px, clear of the pill |
+| `endcard_yt.html`   | 1920×1080 full frame | YouTube endcard: same wordmark, MENNATULLAH, rule, handle and zellige band as `endcard.html`, widescreen layout |
 | `subtitle_html.js`  | top:1300px, centered | **Primary subtitle.** One spoken chunk on a solid cream pill, burgundy Nunito Sans 700, `{{gold}}` word → terracotta. No shadow. Usage: `node subtitle_html.js <out> "<text>"` |
 | `verse_html.js`     | bottom (bottom:300)| Verse card: Amiri Arabic + Nunito English + ref     |
 | `endcard.html`      | full frame        | Closing card: accent-square wordmark + zellige strip |
@@ -138,6 +144,27 @@ the same pencil-and-watercolour storyboard look. First made for Safiyya bint Abd
 | Timing | Re-cut scenes so each clip starts on its line (e.g. *"She carried a kind of a stick"* → the pole clip; *"Once the disbelievers see this"* → the retreat clip) |
 | Overlays / delivery | Unchanged: build_v8 compose with `src` = the hybrid base (typing hook, pill subtitles, `watermark_dark`, endcard), 1080p preview ≤30 MiB (two-pass), 4K60 on request. Voice only — no music |
 | Workflow | 1) storyboard images as usual → 2) pick the key moments → 3) (new video type or model) **test 2 clips first** → 4) generate the rest (one run, `generations_count: 1`) → 5) QC → 6) `storyboard_hybrid.py` → 7) build |
+
+## YouTube cinematic storyboard — 16:9, fully animated (LOCKED 2026-12-07)
+For **every new video** the user shares, a YouTube version is made alongside the 3 vertical deliverables: the whole story
+told as a **fully animated** widescreen storyboard film (no still scenes), with Menna's cleaned voice.
+Test approved 2026-12-07: Sumayya, 2 clips (family of Yasir in the heat; Sumayya at dawn).
+
+| Element | Spec |
+|---|---|
+| Frame | **1920×1080, 16:9, 30 fps**, H.264 MP4 (`+faststart`). No 30 MiB cap — YouTube takes the full-quality file; still upload to the Mennatullah Drive folder |
+| Art | New **16:9** storyboard images (the 9:16 art can't be cropped to 16:9): `gpt-image-2`, `aspect_ratio 16:9`, `resolution 2K` (2048×1152), 267 credits. Same **Storyboard art style** and Islamic rules (faceless, full hijab, abaya to the ground, the Prophet ﷺ never drawn, no violence, no domes/minarets) |
+| Prompt core | Start with `Horizontal 16:9 widescreen cinematic composition, one single full-frame illustration, no borders, no text.` then the usual style + scene + HIJAB RULE. Use the width: wide establishing shots, the character on the **left or right third** with landscape/sun/town on the other side. End with `Main action in the upper three-quarters; the bottom fifth of the frame calmer, lighter paper for subtitles.` |
+| Animation | **Every scene is a clip** — Kling 2.5 Turbo, `aspect_ratio 16:9`, `duration_secs 5`, `cfg_scale 0.5`, 1 generation, start frame = the scene image. Output 1920×1080 24 fps. Same prompt core + negative prompt as the vertical cinematic. One clip per **~5.5 s of narration** (a 5 s clip slowed ≤1.25× with motion interpolation); a `lead` still (gentle pull-out) only where a scene must wait for its line |
+| Prompt lesson | Animate **people, clothes, dust, light, water, palms** — never ask a loose prop to move (awning, banner, cloth on a line): in the test "the cloth awning stirs" made a cloth float through the air. Re-roll any clip with floating or morphing objects |
+| Subtitles | `templates/subtitle_yt.js` pills from the **first spoken word** (the typing-hook chips are not built for 16:9 yet — make a widescreen hook only when asked). Same timing/splitting rules as the vertical video; motion: 0.14 s fade + 60 px slide-up in, 0.12 s fade out |
+| Handle / endcard | `watermark_yt.html` bottom-right all the way through; `endcard_yt.html` 3 s with a 0.7 s `smoothup` reveal |
+| No scrolls | The whole frame is the art, so no storyboard scrolls |
+| Build | 1) `storyboard/storyboard_hybrid.py scenes_yt.json img_yt base_yt.mp4 1920 1080 30` (every entry has `video`) → 2) `python3 storyboard/youtube_compose.py yt_config.json` with `{"base","voice","out","subs","work"}` (subs = the same `[start,end,text]` list as the vertical video) |
+| QC | As the vertical cinematic: contact sheet per clip, zoom on every head and hem, plus a check for floating/morphing objects; spot-check the composed video for pill/handle overlap |
+| Cost | **~475 credits per second of narration** (≈ 2,121 per clip + 267 per image, +10 % re-rolls) → ~29k for a 1-min story, ~57k for 2 min, ~87k for 3 min. LTX v2 Fast (1,454 per 6 s clip) is ~40 % cheaper but untested on this look — test 2 clips before switching |
+| Name | `Manosh_<Name>_YouTube_1080.mp4` |
+| Example | `examples/youtube/` — the approved Sumayya test: `scenes_yt.json`, `yt_config.json` (subs shifted to the excerpt), `youtube_test_still.jpg` |
 
 ## Instagram carousel (2026-10-29)
 `node carousel/carousel.js <slides.json> <img_dir> <out_dir>` → 1080×1350 (4:5) PNGs, one per slide.

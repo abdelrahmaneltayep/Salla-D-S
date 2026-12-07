@@ -1,0 +1,58 @@
+{
+ "base": "base_yt.mp4",
+ "voice": "voice_test.wav",
+ "out": "Manosh_Sumayya_YouTube_compose_test.mp4",
+ "subs": [
+  [
+   0.13,
+   1.49,
+   "So she {{gold}}suffered{{/gold}} so much"
+  ],
+  [
+   1.49,
+   2.45,
+   "in her 60s."
+  ],
+  [
+   2.45,
+   3.57,
+   "Not only her,"
+  ],
+  [
+   3.57,
+   5.91,
+   "but also her husband,"
+  ],
+  [
+   5.91,
+   7.11,
+   "who was older than her,"
+  ],
+  [
+   7.11,
+   8.47,
+   "and her son."
+  ],
+  [
+   8.47,
+   9.51,
+   "She {{gold}}never{{/gold}} said,"
+  ],
+  [
+   9.51,
+   11.03,
+   "“I'm going to leave Islam,”"
+  ],
+  [
+   11.03,
+   11.91,
+   "or something,"
+  ],
+  [
+   11.91,
+   14.59,
+   "in order to stop such suffering."
+  ]
+ ],
+ "work": "yt_work"
+}
