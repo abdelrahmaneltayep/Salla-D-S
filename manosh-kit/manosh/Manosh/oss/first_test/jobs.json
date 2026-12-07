@@ -1,0 +1,38 @@
+[
+ {
+  "name": "qwen_YF",
+  "kind": "image",
+  "aspect": "16:9",
+  "seed": 7,
+  "prompt": "Horizontal 16:9 widescreen cinematic composition, one single full-frame illustration, no borders, no text. Classic film storyboard pencil sketch, graphite lines with soft burgundy and gold watercolor wash accents on warm cream paper, light, airy, sun-washed. Timeless setting. A wide desert oasis with tall palm trees around a clear spring: travellers from many different lands arrive from different directions and greet each other peacefully at the water, each group in its own traditional dress and colours — a caravan with camels led by men in turbans, a family in bright patterned robes and head wraps, travellers in long coats and hats from a far northern land. All people faceless (no eyes, nose or mouth, smooth blank face area), modestly dressed; every woman wears a headscarf or hijab that completely covers all her hair, ears and neck, and clothes that reach the ground (no legs or ankles visible). No religious symbols, no writing, no domes, no minarets. Main action in the upper three-quarters; the bottom fifth of the frame calmer, lighter paper for subtitles. Every face is a smooth blank faceless shape. Every woman wears a headscarf fully covering her hair, ears and neck, and a long loose dress down to the ground.",
+  "negative": "face, eyes, nose, mouth, facial features, visible hair, hair strands, bare arms, bare legs, ankles, tight clothing, text, letters, watermark, signature, border, frame, photorealistic, photo, 3D render, anime"
+ },
+ {
+  "name": "qwen_VN",
+  "kind": "image",
+  "aspect": "9:16",
+  "seed": 7,
+  "prompt": "Vertical 9:16 portrait composition, one single full-frame illustration, no borders, no text. Classic film storyboard pencil sketch, graphite lines with soft burgundy and gold watercolor wash accents on warm cream paper, light, airy, sun-washed. Timeless setting. A wooden footbridge over a calm river at sunset: from the two opposite banks, two people of different cultures — a woman in a cream hijab and a long burgundy abaya, and an elderly man in a long coat and a different style of hat — meet in the middle of the bridge and greet each other warmly with open hands. All people faceless (no eyes, nose or mouth, smooth blank face area), modestly dressed; every woman wears a headscarf or hijab that completely covers all her hair, ears and neck, and clothes that reach the ground (no legs or ankles visible). No religious symbols, no writing, no domes, no minarets. Main action in the upper two-thirds; the lower third calmer, lighter paper for captions. Every face is a smooth blank faceless shape. The woman's hijab fully covers her hair, ears and neck; her abaya reaches the ground. The two people stand apart and never touch.",
+  "negative": "face, eyes, nose, mouth, facial features, visible hair, hair strands, bare arms, bare legs, ankles, tight clothing, text, letters, watermark, signature, border, frame, photorealistic, photo, 3D render, anime"
+ },
+ {
+  "name": "wan_YF",
+  "kind": "video",
+  "image": "first_test/YF_still.jpg",
+  "aspect": "16:9",
+  "mode": "quality",
+  "seed": 3,
+  "prompt": "Hand-drawn pencil and watercolor storyboard animation on warm cream paper, visible graphite lines with a subtle hand-drawn line boil, cinematic. At the oasis spring, the travellers from different lands stand calmly in their groups and greet each other from a respectful distance by placing a hand on their heart and nodding; nobody touches anyone. The camels stand and shift gently, palm fronds sway in the warm breeze, the water sparkles in the sun, robes and head wraps stir softly. Very slow cinematic lateral camera drift. Every person stays the same person in the same place; faces stay smooth blank faceless shapes; every woman's headscarf keeps fully covering her hair.",
+  "negative": "holding hands, handshake, touching, hug, embrace, hands joined, people merging, morphing people, face, eyes, nose, mouth, facial features, visible hair, hair strands, bare legs, ankles, lifted hem, floating objects, extra limbs, text, letters, watermark, photorealistic, 3D render, color photo"
+ },
+ {
+  "name": "wan_VN",
+  "kind": "video",
+  "image": "first_test/VN_still.jpg",
+  "aspect": "9:16",
+  "mode": "quality",
+  "seed": 3,
+  "prompt": "Hand-drawn pencil and watercolor storyboard animation on warm cream paper, visible graphite lines with a subtle hand-drawn line boil, cinematic. On the wooden footbridge at sunset, the woman in the cream hijab and burgundy abaya and the elderly man lower their open hands, stay at a respectful distance apart, and greet each other by placing a hand on their own heart with a gentle bow of the head; they never touch. The river below glitters with golden light, the autumn trees sway softly. Slow cinematic push-in. Faces stay smooth blank faceless shapes; her hijab keeps fully covering her hair; her abaya stays down to the ground. Only these two people.",
+  "negative": "holding hands, handshake, touching, hug, embrace, hands joined, people merging, morphing people, face, eyes, nose, mouth, facial features, visible hair, hair strands, bare legs, ankles, lifted hem, floating objects, extra limbs, text, letters, watermark, photorealistic, 3D render, color photo"
+ }
+]
