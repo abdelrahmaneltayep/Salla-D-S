@@ -84,6 +84,13 @@ Only when asked ("add Arabic subtitle too"). Each spoken chunk shows two cream p
 | QC | Every pair on one line (each pill one line); Arabic reads right-to-left with quotes «…»; gold word highlighted in both; pills clear the watermark |
 | Example | `examples/bilingual/` (Safiyya, the first bilingual delivery): `config_bilingual_example.json`, the full `subs_ar_safiyya.json` (110 lines) and `hook_ar_safiyya.json` (7 hook pages) |
 
+## Qur'an verses in subtitles (LOCKED 2026-12-07)
+When Menna recites a verse, its subtitle shows the **Arabic text as written in the Mushaf** (Uthmani script with full
+tashkeel), never a transliteration, inside ornate Qur'an brackets: `﴿لَآ إِكۡرَاهَ فِي ٱلدِّينِ﴾` (Al-Baqarah 2:256).
+Leave out the small waqf/pause marks (ۖ ۗ ۚ …): they float above the pill. The text renders in Amiri automatically
+(`subtitle_html.js`, `subtitle_yt.js`, carousel). Her own English translation follows as normal pills.
+Copy the verse from a trusted Mushaf source and double-check every letter and mark — never retype it from the audio.
+
 ## Captions — Word chips (LOCKED 2026-10-26)
 The approved hook: chips over the opening spoken lines (option #4 of the reference-inspired set), with the typing sound.
 Each spoken word appears **at the moment it is said** as its own chip; a page (one short line-group)
