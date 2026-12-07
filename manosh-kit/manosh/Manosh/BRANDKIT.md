@@ -186,6 +186,7 @@ Test approved 2026-12-07: Sumayya, 2 clips (family of Yasir in the heat; Sumayya
 `node carousel/carousel.js <slides.json> <img_dir> <out_dir>` → 1080×1350 (4:5) PNGs, one per slide.
 - 7 slides: **cover** (kicker + name + one-line role, "Swipe →") · **5 story slides** (numbered burgundy tag, kicker, Cormorant title with one terracotta key word, 1–2 sentence Nunito body) · **end** (her closing line as a quote + "Follow for more stories of the Sahabiyat").
 - Each slide = a **full-bleed storyboard illustration** (same images as the storyboard video), text on a soft cream fade at the bottom, burgundy text, @mennatullah.mo + page dots.
+- End-slide CTA defaults to "Follow for more stories of the Sahabiyat"; set `"cta"` on the end slide for other series (e.g. `"cta": "Follow for more reflections"` for audio-only reflections).
 - Arabic honorifics (رضي الله عنها / ﷺ) in Amiri, kept on one line. Example: `examples/storyboard_video/slides_ashshifa.json`, `carousel_cover.jpg`.
 
 ## Storyboard scrolls (optional — story videos, LOCKED 2026-10-28)
