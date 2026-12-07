@@ -2,7 +2,7 @@
 
 Snapshot of the Mennatullah (منّة الله) visual identity as shipped in the
 "Duaa When Suffering Pain Or Hardship" video (Mannon-layout Manosh look).
-Updated 2026-12-07 (NEW: YouTube 16:9 fully animated cinematic storyboard for every new video, see **YouTube cinematic storyboard**). 2026-11-12 (bilingual English + Arabic subtitles and hook, on request, see **Bilingual subtitles**; handle is now @mennatullah.mo). 2026-11-06 (cinematic storyboard video — hybrid Kling 2.5 animation, see **Cinematic storyboard video**; hijab rule added to the storyboard art). 2026-11-05: scrolls now show the storyboard art in its ORIGINAL colours, same look as the storyboard video; kit restored after a workspace reset). Earlier, 2026-10-29: storyboard art style locked; storyboard video + carousel added; Drive delivery step; storyboard scrolls added; word-chip hook with typing sound, no bounce; no zoom cuts). The card generators in `templates/` are the source of truth
+Updated 2026-12-07 (NEW: YouTube 16:9 fully animated cinematic storyboard for every new video, see **YouTube cinematic storyboard**; audio-only shares = cinematic storyboard + carousel + YouTube, no main video). 2026-11-12 (bilingual English + Arabic subtitles and hook, on request, see **Bilingual subtitles**; handle is now @mennatullah.mo). 2026-11-06 (cinematic storyboard video — hybrid Kling 2.5 animation, see **Cinematic storyboard video**; hijab rule added to the storyboard art). 2026-11-05: scrolls now show the storyboard art in its ORIGINAL colours, same look as the storyboard video; kit restored after a workspace reset). Earlier, 2026-10-29: storyboard art style locked; storyboard video + carousel added; Drive delivery step; storyboard scrolls added; word-chip hook with typing sound, no bounce; no zoom cuts). The card generators in `templates/` are the source of truth
 for this look; the older Deliverable-#15 generators still live under `scripts/`.
 
 **Applying the kit** = brand cards/subtitles/motion (below) **plus** the
@@ -16,6 +16,15 @@ always includes removing the background noise from the voice track.
 4. **YouTube cinematic storyboard (16:9, fully animated)** — added 2026-12-07 for every **new** video the user shares (see **YouTube cinematic storyboard**). Menna's voice, widescreen subtitles, corner handle, widescreen endcard.
 
 The vertical main video and vertical cinematic storyboard also go on **YouTube Shorts** as they are (9:16, under 3 min).
+
+**Audio-only share (the user's standing instruction, 2026-12-07):** when the user shares **only an audio file** (no footage of Menna),
+there is no main video. "Apply Manosh brand kit" then = **3 deliverables**:
+1. **Cinematic storyboard video (vertical)** — as above: hybrid animation, typing hook, pill subtitles, `watermark_dark`, endcard.
+2. **Instagram carousel** — 7 slides + `caption.txt`.
+3. **YouTube version** — 16:9 fully animated storyboard film (see **YouTube cinematic storyboard**).
+
+Everything else is unchanged: the audio still gets the voice clean-up (**Audio treatment**), word-timed transcription,
+the same subtitle text for all versions, and the same QC. No storyboard scrolls (they only sit above Menna in the main video).
 
 The **regular (non-animated) storyboard video** is made **only when the user asks for it**. Video captions (Instagram/TikTok) and the 4K60 master also only on request.
 
