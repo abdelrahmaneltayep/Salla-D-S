@@ -7,3 +7,5 @@ figma/source/thumbnail.png
 .DS_Store
 # Local secrets written by `elevenlabs onboard`
 /.env.local
+__pycache__/
+*.pyc
