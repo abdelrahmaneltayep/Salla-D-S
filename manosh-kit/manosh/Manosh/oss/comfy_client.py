@@ -10,11 +10,14 @@ jobs.json: [{"name": "YD", "kind": "image"|"video", "prompt": "...", "negative"?
              "seed"?: 1, "image"?: "path/still.png" (video), "mode"?: "fast"|"quality" (video)}, ...]
 All jobs are queued at once (ComfyUI runs them in order) and each result is saved as OUT_DIR/<name>.png|.mp4
 as soon as it is ready, so a re-run skips names that already exist.
-The server URL may also come from the COMFY_URL environment variable.
+The server URL may also come from the COMFY_URL environment variable; several URLs, comma-separated, share the jobs.
+MANOSH_GGUF=1 switches to the Q4 GGUF models (16 GB cards such as Kaggle's free T4 x2).
 """
 import argparse, json, os, sys, time, uuid, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comfy_graphs as G
+
+GGUF = os.environ.get("MANOSH_GGUF") == "1"   # Q4 GGUF models (16 GB cards, e.g. Kaggle T4)
 
 
 def call(server, path, data=None, headers=None, raw=False, timeout=120):
@@ -75,32 +78,48 @@ def fetch(server, f, out):
 def graph_for(server, j):
     if j["kind"] == "image":
         return G.qwen_image(j["prompt"], j.get("negative", ""), j.get("aspect", "16:9"), j.get("seed", 1),
-                            prefix=f"manosh/{j['name']}")
+                            prefix=f"manosh/{j['name']}", gguf=GGUF)
     name = upload(server, j["image"])
     return G.wan_i2v(name, j["prompt"], j.get("negative", ""), j.get("aspect", "16:9"), j.get("seed", 1),
-                     j.get("frames", 81), j.get("mode", "fast"), prefix=f"manosh/{j['name']}")
+                     j.get("frames", 81), j.get("mode", "fast"), prefix=f"manosh/{j['name']}",
+                     res=j.get("res", "720p"), gguf=GGUF)
 
 
 def run(server, jobs, out_dir):
+    """server: one URL or several, comma-separated (e.g. one ComfyUI per GPU); jobs are spread round-robin."""
+    servers = [x.strip() for x in server.split(",") if x.strip()]
     pending = []
     for j in jobs:
         out = os.path.join(out_dir, j["name"] + (".png" if j["kind"] == "image" else ".mp4"))
         if os.path.exists(out):
             print("skip (exists)", out)
             continue
-        pending.append((j, out, queue(server, graph_for(server, j))))
-        print("queued", j["name"])
-    failed = []
-    for j, out, pid in pending:
-        t = time.time()
-        try:
-            e = wait(server, pid)
-            f = next(outputs(e))
-            fetch(server, f, out)
-            print(f"done {j['name']} -> {out}  ({time.time() - t:.0f}s wait)")
-        except Exception as ex:  # keep going; report at the end
-            failed.append(j["name"])
-            print(f"FAILED {j['name']}: {ex}")
+        srv = servers[len(pending) % len(servers)]
+        pending.append((j, out, srv, queue(srv, graph_for(srv, j))))
+        print("queued", j["name"], "on", srv)
+    failed, t0 = [], time.time()
+    while pending:
+        for item in list(pending):
+            j, out, srv, pid = item
+            try:
+                h = call(srv, f"/history/{pid}")
+                if pid not in h:
+                    continue
+                st = h[pid].get("status", {})
+                if st.get("status_str") == "error":
+                    msgs = [m for m in st.get("messages", []) if m[0] == "execution_error"]
+                    raise RuntimeError(json.dumps(msgs[-1][1] if msgs else st)[:1500])
+                files = list(outputs(h[pid]))
+                if not (st.get("completed") or files):
+                    continue
+                fetch(srv, files[0], out)
+                print(f"done {j['name']} -> {out}  ({time.time() - t0:.0f}s since start)", flush=True)
+            except Exception as ex:  # keep going; report at the end
+                failed.append(j["name"])
+                print(f"FAILED {j['name']}: {ex}", flush=True)
+            pending.remove(item)
+        if pending:
+            time.sleep(5)
     if failed:
         sys.exit(f"failed: {failed}")
 

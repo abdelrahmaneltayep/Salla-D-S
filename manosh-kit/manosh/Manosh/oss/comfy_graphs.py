@@ -21,16 +21,29 @@ WAN = {
     "vae": "wan_2.1_vae.safetensors",
 }
 
+# GGUF Q4 builds for 16 GB cards (Kaggle's free T4 x2) — need the ComfyUI-GGUF node (github.com/city96/ComfyUI-GGUF).
+QWEN_GGUF = "qwen-image-2512-Q4_K_M.gguf"                 # unsloth/Qwen-Image-2512-GGUF, 13.3 GB
+WAN_GGUF = {"high": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",  # QuantStack/Wan2.2-I2V-A14B-GGUF, 9.7 GB each
+            "low": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"}
+
+
+def _unet(name, gguf):
+    if gguf:
+        return {"class_type": "UnetLoaderGGUF", "inputs": {"unet_name": name}}
+    return {"class_type": "UNETLoader", "inputs": {"unet_name": name, "weight_dtype": "default"}}
+
+
 # Qwen-Image native sizes (≈1.6 MP). The video pipeline upscales to 1080p.
 QWEN_SIZES = {"16:9": (1664, 928), "9:16": (928, 1664), "1:1": (1328, 1328), "4:5": (1184, 1472)}
-# Wan 2.2 14B 720p.
-WAN_SIZES = {"16:9": (1280, 720), "9:16": (720, 1280)}
+# Wan 2.2 14B: 720p, or 480p (≈2.5x faster; the right default on a free T4).
+WAN_SIZES = {"720p": {"16:9": (1280, 720), "9:16": (720, 1280)},
+             "480p": {"16:9": (832, 480), "9:16": (480, 832)}}
 
 
-def qwen_image(prompt, negative="", aspect="16:9", seed=1, steps=40, cfg=4.0, prefix="manosh/img"):
+def qwen_image(prompt, negative="", aspect="16:9", seed=1, steps=40, cfg=4.0, prefix="manosh/img", gguf=False):
     w, h = QWEN_SIZES[aspect]
     return {
-        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": QWEN["unet"], "weight_dtype": "default"}},
+        "1": _unet(QWEN_GGUF if gguf else QWEN["unet"], gguf),
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": QWEN["clip"], "type": "qwen_image", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": QWEN["vae"]}},
         "4": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["1", 0], "shift": 3.1}},
@@ -45,12 +58,14 @@ def qwen_image(prompt, negative="", aspect="16:9", seed=1, steps=40, cfg=4.0, pr
     }
 
 
-def wan_i2v(image_name, prompt, negative="", aspect="16:9", seed=1, frames=81, mode="fast", prefix="manosh/clip"):
+def wan_i2v(image_name, prompt, negative="", aspect="16:9", seed=1, frames=81, mode="fast", prefix="manosh/clip",
+            res="720p", gguf=False):
     """mode 'fast'   : lightx2v 4-step LoRA, cfg 1 (≈5x faster; the negative prompt is IGNORED at cfg 1,
                        so every rule must also be written positively in the prompt).
        mode 'quality': 20 steps, cfg 3.5, negative prompt active."""
-    w, h = WAN_SIZES[aspect]
+    w, h = WAN_SIZES[res][aspect]
     fast = mode == "fast"
+    names = WAN_GGUF if gguf else WAN
     steps, split, cfg = (4, 2, 1.0) if fast else (20, 10, 3.5)
     hi, lo = ["6", 0], ["7", 0]
     g = {
@@ -59,8 +74,8 @@ def wan_i2v(image_name, prompt, negative="", aspect="16:9", seed=1, frames=81, m
         "3": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": prompt}},
         "4": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": negative}},
         "5": {"class_type": "VAELoader", "inputs": {"vae_name": WAN["vae"]}},
-        "6": {"class_type": "UNETLoader", "inputs": {"unet_name": WAN["high"], "weight_dtype": "default"}},
-        "7": {"class_type": "UNETLoader", "inputs": {"unet_name": WAN["low"], "weight_dtype": "default"}},
+        "6": _unet(names["high"], gguf),
+        "7": _unet(names["low"], gguf),
     }
     if fast:
         g["8"] = {"class_type": "LoraLoaderModelOnly", "inputs": {"model": hi, "lora_name": WAN["lora_high"], "strength_model": 1.0}}

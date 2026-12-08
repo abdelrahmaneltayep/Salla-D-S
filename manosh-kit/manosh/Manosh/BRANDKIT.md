@@ -183,17 +183,16 @@ Test approved 2026-12-07: Sumayya, 2 clips (family of Yasir in the heat; Sumayya
 | Name | `Manosh_<Name>_YouTube_1080.mp4` |
 | Example | `examples/youtube/` — the approved Sumayya test: `scenes_yt.json`, `yt_config.json` (subs shifted to the excerpt), `youtube_test_still.jpg` |
 
-## Generation engine — open source (DECIDED 2026-12-07, pending first GPU test)
-Images and clips move from ElevenLabs (gpt-image-2 + Kling) to open-source models run in ComfyUI on a
-rented RunPod GPU: **Qwen-Image 2512** (images, Apache-2.0) and **Wan 2.2 I2V 14B** (clips, Apache-2.0).
-Everything is in `oss/` — workflows, client, pod setup, pod control; guide in `oss/README.md`.
+## Generation engine — open source, free (DECIDED 2026-12-08, pending first GPU test)
+Images and clips move from ElevenLabs (gpt-image-2 + Kling) to open-source models in ComfyUI:
+**Qwen-Image 2512** (images, Apache-2.0) and **Wan 2.2 I2V 14B** (clips, Apache-2.0), run **free on Kaggle**
+(T4 x2, ~30 GPU-h/week) as Q4 GGUF builds. Everything is in `oss/`; guide in `oss/README.md`.
 - Same art spec, prompt cores, QC rules and build steps as above; only the generator changes.
-- Clips: 720p / 16 fps / 5.06 s → `storyboard_hybrid.py` upscales + interpolates as before.
+- Clips: 480p (Kaggle default) or 720p, 16 fps, 5.06 s → `storyboard_hybrid.py` upscales + interpolates.
 - `fast` clip mode ignores the negative prompt → write every rule positively in the prompt; use
   `quality` mode for man-and-woman scenes and crowds (see "No touching").
 - Images: 1664×928 (16:9), 928×1664 (9:16), 1184×1472 (4:5) — native Qwen sizes.
-- Always stop the pod after a batch. Estimated ≈ $1–2 per 75-s story vs ≈ 45k ElevenLabs credits.
-- Until the 2-scene quality test passes, ElevenLabs stays the fallback.
+- Optional paid fallback: RunPod (`oss/runpod_pod.py`). ElevenLabs stays the fallback until the 2-scene test passes.
 
 ## Instagram carousel (2026-10-29)
 `node carousel/carousel.js <slides.json> <img_dir> <out_dir>` → 1080×1350 (4:5) PNGs, one per slide.
