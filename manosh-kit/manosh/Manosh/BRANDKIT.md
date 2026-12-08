@@ -17,6 +17,12 @@ always includes removing the background noise from the voice track.
 
 The vertical main video and vertical cinematic storyboard also go on **YouTube Shorts** as they are (9:16, under 3 min).
 
+**Transcript check (LOCKED 2026-12-08):** before building, cross-check every subtitle line with a **second
+speech engine** (Parakeet word times + Whisper medium.en on short windows around each line). Short words at the
+start of a line are the usual misses — Reflection: "But" was "**As** the Qur'an says", a dropped "**And** the
+Qur'an reminds us", "paths are different" was "paths **differ**". Where the engines disagree, re-run Whisper on a
+2–3 s window and keep the wording Menna actually said (fix grammar only when she clearly misspoke).
+
 **Audio-only share (the user's standing instruction, 2026-12-07):** when the user shares **only an audio file** (no footage of Menna),
 there is no main video. "Apply Manosh brand kit" then = **3 deliverables**:
 1. **Cinematic storyboard video (vertical)** — as above: hybrid animation, typing hook, pill subtitles, `watermark_dark`, endcard.
